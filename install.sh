@@ -23,13 +23,16 @@ ln -sf "$DOTFILES/tmux/.tmux.conf" "$HOME/.tmux.conf"
 echo "Linked ~/.tmux.conf -> $DOTFILES/tmux/.tmux.conf"
 
 # bash
-if ! grep -q "dotfiles/bash/.bashrc" "$HOME/.bashrc"; then
+# Match the source line whether it uses the absolute path or a $HOME-relative one
+BASHRC_SRC="$DOTFILES/bash/.bashrc"
+BASHRC_SRC_HOME="${BASHRC_SRC/#$HOME/\$HOME}"
+if ! grep -qF -e "$BASHRC_SRC" -e "$BASHRC_SRC_HOME" "$HOME/.bashrc"; then
   echo "" >> "$HOME/.bashrc"
   echo "# Dotfiles" >> "$HOME/.bashrc"
   echo "[ -f \"$DOTFILES/bash/.bashrc\" ] && source \"$DOTFILES/bash/.bashrc\"" >> "$HOME/.bashrc"
   echo "Added source line to ~/.bashrc"
 else
-  echo "~/.bashrc already sources custom.sh"
+  echo "~/.bashrc already sources $DOTFILES/bash/.bashrc"
 fi
 
 # claude skills

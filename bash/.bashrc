@@ -17,28 +17,31 @@ psef() {
   ps -ef | grep "$1"
 }
 
-# ssh-agent setup
-SSH_ENV="$HOME/.ssh/agent.env"
+# Interactive-only setup (skipped for scripts and non-interactive shells)
+if [[ $- == *i* ]]; then
+  # ssh-agent setup
+  SSH_ENV="$HOME/.ssh/agent.env"
 
-start_agent() {
-  echo "Starting new ssh-agent..."
-  rm -rf "$SSH_ENV"
-  ssh-agent -s | grep -v '^echo' > "$SSH_ENV"
-  chmod 600 "$SSH_ENV"
-  source "$SSH_ENV" > /dev/null
-}
+  start_agent() {
+    echo "Starting new ssh-agent..."
+    rm -rf "$SSH_ENV"
+    ssh-agent -s | grep -v '^echo' > "$SSH_ENV"
+    chmod 600 "$SSH_ENV"
+    source "$SSH_ENV" > /dev/null
+  }
 
-if [ -f "$SSH_ENV" ]; then
-  source "$SSH_ENV" > /dev/null
-  if ! ps -p "$SSH_AGENT_PID" > /dev/null 2>&1; then
-    echo "ssh-agent PID:${SSH_AGENT_PID} dead, starting new ssh-agent..."
+  if [ -f "$SSH_ENV" ]; then
+    source "$SSH_ENV" > /dev/null
+    if ! ps -p "$SSH_AGENT_PID" > /dev/null 2>&1; then
+      echo "ssh-agent PID:${SSH_AGENT_PID} dead, starting new ssh-agent..."
+      start_agent
+    fi
+  else
     start_agent
   fi
-else
-  start_agent
+
+  ssh-add -l &>/dev/null || ssh-add ~/.ssh/id_ed25519
+
+  # Fixes the ~[200 sequence appearing in WSL during pastes
+  bind 'set enable-bracketed-paste off'
 fi
-
-ssh-add -l &>/dev/null || ssh-add ~/.ssh/id_ed25519
-
-# Fixes the ~[200 sequence appearing in WSL during pastes
-bind 'set enable-bracketed-paste off'
