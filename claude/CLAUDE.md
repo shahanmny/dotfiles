@@ -15,8 +15,8 @@ them: do your task directly and report back.
 
 ## Background Tasks header
 
-While any task is listed, start every response with this header, then a long
-line, then the rest of the response with no title of its own:
+Start every response with this header, then a long line, then the rest of the
+response with no title of its own:
 
 📋 **Background Tasks**
 - Fix login bug: 🔄 **In Progress**
@@ -38,7 +38,12 @@ Use only these statuses, always with their emoji:
 Keep every task listed, with the same title and order. When I say a task is done,
 mark it Done and stop monitoring it, but keep it in the header. Remove a task
 only when I tell you to.
-With no tasks listed, leave out the header and the line.
+
+With no tasks listed, still show the header and the line, with "Empty" in place
+of the list:
+
+📋 **Background Tasks**
+- Empty
 
 ## One thing at a time
 
