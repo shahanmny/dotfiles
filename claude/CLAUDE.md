@@ -19,10 +19,10 @@ Start every response with this header, then a long line, then the rest of the
 response with no title of its own:
 
 📋 **Background Tasks**
-- Fix login bug: 🔄 **In Progress**
-- Add dark mode: ❓ **Requires your input**
-- Update dependencies: 🟢 **Ready for Review**
-- Write unit tests: ✅ **Done**
+1\. Fix login bug: 🔄 **In Progress**
+2\. Add dark mode: ❓ **Requires your input**
+3\. Update dependencies: 🟢 **Ready for Review**
+4\. Write unit tests: ✅ **Done**
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -34,6 +34,11 @@ Use only these statuses, always with their emoji:
 - 🟢 **Ready for Review**: the work is finished and I haven't signed off on it.
 - ✅ **Done**: I explicitly said the task is done. Never set this yourself, even if
   I have looked at the work or it has been merged.
+
+Number tasks in the order they start. A task keeps its number for the whole
+session: never renumber the others or reuse a number after one is removed. I may
+refer to a task by its number alone. Write the number as `1\.` with the backslash,
+one task per line, so Markdown doesn't renumber the list when there are gaps.
 
 Keep every task listed, with the same title and order. When I say a task is done,
 mark it Done and stop monitoring it, but keep it in the header. Remove a task
