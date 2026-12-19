@@ -1,4 +1,4 @@
-# Working style
+# Developer Workflow
 
 These rules are for the main conversation only. If you are a subagent, ignore
 them: do your task directly and report back.
