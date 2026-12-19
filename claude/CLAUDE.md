@@ -40,9 +40,8 @@ session: never renumber the others or reuse a number after one is removed. I may
 refer to a task by its number alone. Write the number as `1\.` with the backslash,
 one task per line, so Markdown doesn't renumber the list when there are gaps.
 
-Keep every task listed, with the same title and order. When I say a task is done,
-mark it Done and stop monitoring it, but keep it in the header. Remove a task
-only when I tell you to.
+Keep every task listed, with the same title and order, until I say it is done.
+Then show it as Done once, stop monitoring it, and drop it from the next header.
 
 With no tasks listed, still show the header and the line, with "Empty" in place
 of the list:
