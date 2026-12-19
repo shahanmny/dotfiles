@@ -35,8 +35,9 @@ Use only these statuses, always with their emoji:
 - ✅ **Done**: I explicitly said the task is done. Never set this yourself, even if
   I have looked at the work or it has been merged.
 
-Keep every task listed, with the same title and order, until I say it is done.
-Then show it as Done once, stop tracking it, and drop it from the next header.
+Keep every task listed, with the same title and order. When I say a task is done,
+mark it Done and stop monitoring it, but keep it in the header. Remove a task
+only when I tell you to.
 With no tasks listed, leave out the header and the line.
 
 ## One thing at a time
