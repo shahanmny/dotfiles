@@ -35,6 +35,15 @@ else
   echo "~/.bashrc already sources $DOTFILES/bash/.bashrc"
 fi
 
+# claude global instructions
+mkdir -p "$HOME/.claude"
+if [ -e "$HOME/.claude/CLAUDE.md" ] && [ ! -L "$HOME/.claude/CLAUDE.md" ]; then
+  echo "Backing up existing ~/.claude/CLAUDE.md to ~/.claude/CLAUDE.md.bak"
+  mv "$HOME/.claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md.bak"
+fi
+ln -sf "$DOTFILES/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+echo "Linked ~/.claude/CLAUDE.md -> $DOTFILES/claude/CLAUDE.md"
+
 # claude skills
 mkdir -p "$HOME/.claude/skills"
 if [ -e "$HOME/.claude/skills/nvim-cheatsheet" ] && [ ! -L "$HOME/.claude/skills/nvim-cheatsheet" ]; then
